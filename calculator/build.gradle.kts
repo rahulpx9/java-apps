@@ -30,3 +30,11 @@ tasks.withType<Test> {
         jvmArgs(agent.split(" ").filter { it.isNotBlank() })
     }
 }
+
+tasks.named<JacocoReport>("jacocoTestReport") {
+    dependsOn(tasks.test)
+    reports {
+        xml.required.set(true)
+        html.required.set(false)
+    }
+}

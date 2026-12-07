@@ -32,6 +32,14 @@ tasks.withType<Test> {
     }
 }
 
+tasks.named<JacocoReport>("jacocoTestReport") {
+    dependsOn(tasks.test)
+    reports {
+        xml.required.set(true)
+        html.required.set(false)
+    }
+}
+
 application {
     mainClass.set("com.example.greeter.Main")
 }
